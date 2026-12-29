@@ -1,0 +1,24 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <PackageId>EveryOrder</PackageId>
+    <Version>0.1.0-preview.1</Version>
+    <Authors>kr4chinin</Authors>
+    <Description>Runs your real EF Core code on a real Postgres in every order that matters, with crashes, lost replies and redelivered messages, and prints the steps that break your rule.</Description>
+    <PackageTags>efcore;postgres;concurrency;race-condition;testing;model-checking</PackageTags>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <RepositoryUrl>https://github.com/kr4chinin/everyorder-dotnet</RepositoryUrl>
+    <PathMap>$(MSBuildProjectDirectory)=/src/EveryOrder</PathMap>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <NoWarn>$(NoWarn);CS1591</NoWarn>
+  </PropertyGroup>
+  <ItemGroup>
+    <None Include="../../README.md" Pack="true" PackagePath="/" />
+    <InternalsVisibleTo Include="EveryOrder.Tests" />
+    <PackageReference Include="Npgsql.EntityFrameworkCore.PostgreSQL" Version="10.0.0" />
+  </ItemGroup>
+</Project>
